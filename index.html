@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lavan &amp; Nalin · Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6efe2; --paper:#fbf7ee; --ink:#5b4a2e; --soft:#8a7650; --gold:#b8934a; --gold2:#e3c987; --pearl:#fffdf8; --line:rgba(184,147,74,.55); --emb:rgba(255,255,255,.9); --shade:rgba(120,92,40,.22);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1d1812; --paper:#272017; --ink:#eadfc6; --soft:#c2ad82; --gold:#d6b46a; --gold2:#f0d99a; --pearl:#2f271b; --line:rgba(214,180,106,.5); --emb:rgba(0,0,0,.55); --shade:rgba(0,0,0,.5); color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#1d1812; --paper:#272017; --ink:#eadfc6; --soft:#c2ad82; --gold:#d6b46a; --gold2:#f0d99a; --pearl:#2f271b; --line:rgba(214,180,106,.5); --emb:rgba(0,0,0,.55); --shade:rgba(0,0,0,.5); color-scheme:dark;}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{min-height:100%;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;height:100%}
+.ar{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl}
+.tex{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23b8934a' stroke-opacity='.16' stroke-width='.8'%3E%3Cpath d='M60 38c-8-12-26-8-24 6 2 12 18 14 24 6 6 8 22 6 24-6 2-14-16-18-24-6z'/%3E%3Cpath d='M60 82c0-10 0-18 0-26M60 70c-8 0-14 4-18 10M60 70c8 0 14 4 18 10'/%3E%3Ccircle cx='60' cy='46' r='3'/%3E%3Cpath d='M0 0c10 6 14 14 12 24M120 0c-10 6-14 14-12 24M0 120c10-6 14-14 12-24M120 120c-10-6-14-14-12-24'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* Cover */
+#cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1200px}
+.half{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.4s cubic-bezier(.7,0,.2,1);box-shadow:0 0 40px var(--shade)}
+.half.l{left:0;border-right:1px solid var(--line)}.half.r{right:0;border-left:1px solid var(--line)}
+.half::after{content:"";position:absolute;inset:14px;border:1px solid var(--line)}
+.half.l::after{border-right:0}.half.r::after{border-left:0}
+#cover.open .half.l{transform:translateX(-102%)}#cover.open .half.r{transform:translateX(102%)}
+#cover.open{pointer-events:none;transition:opacity .6s 1.3s;opacity:0}
+.cv-txt{position:relative;z-index:3;text-align:center;transform:translateY(-92px);transition:opacity .6s}
+.cv-txt .mono{font-size:2.6rem;color:var(--gold);letter-spacing:.12em}
+.cv-txt p{font-size:.8rem;letter-spacing:.4em;text-transform:uppercase;color:var(--soft);margin-top:.4rem}
+#seal{position:absolute;z-index:4;width:132px;height:132px;border:0;border-radius:50%;cursor:pointer;top:50%;left:50%;margin:-48px 0 0 -66px;
+  background:radial-gradient(circle at 32% 28%,#f7e6b0 0,#d9b768 28%,#b08a3c 62%,#8a6a28 100%);
+  box-shadow:0 10px 24px rgba(90,60,10,.45),inset 0 2px 4px rgba(255,255,255,.6),inset 0 -6px 10px rgba(90,60,10,.45);
+  clip-path:polygon(50% 0,60% 4%,72% 2%,80% 10%,92% 14%,95% 27%,100% 38%,97% 50%,100% 63%,93% 74%,92% 87%,80% 91%,70% 99%,58% 95%,48% 100%,38% 95%,26% 98%,18% 88%,6% 84%,4% 72%,0 60%,3% 48%,0 36%,7% 26%,8% 13%,20% 9%,30% 2%,41% 5%);
+  display:flex;align-items:center;justify-content:center;transition:transform .7s,opacity .7s;animation:pulse 2.6s ease-in-out infinite}
+#seal::before{content:"";position:absolute;inset:16px;border-radius:50%;border:1.5px solid rgba(255,244,210,.7);box-shadow:inset 0 0 8px rgba(90,60,10,.5)}
+#seal span{font-size:1.65rem;font-weight:500;color:#7a5a1e;text-shadow:0 1px 0 rgba(255,244,210,.8),0 -1px 1px rgba(90,60,10,.5);letter-spacing:.03em}
+#seal:hover{filter:brightness(1.06)}
+@keyframes pulse{50%{transform:scale(1.045)}}
+#cover.open #seal{transform:scale(1.4) rotate(12deg);opacity:0;animation:none}
+#cover.open .cv-txt,#cover.open .hint{opacity:0}
+.hint{position:absolute;z-index:3;top:50%;margin-top:92px;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);transition:opacity .5s}
+
+/* Card */
+main{max-width:520px;margin:0 auto;padding:22px 16px 60px}
+.card{position:relative;padding:44px 26px 40px;text-align:center;box-shadow:0 20px 50px var(--shade);opacity:0;transform:translateY(24px) scale(.98);transition:opacity 1.4s 1s,transform 1.4s 1s}
+body.shown .card{opacity:1;transform:none}
+.card::before,.card::after{content:"";position:absolute;pointer-events:none}
+.card::before{inset:10px;border:1px solid var(--line)}
+.card::after{inset:16px;border:1px solid var(--line);opacity:.5}
+.corner{position:absolute;width:34px;height:34px;border:2px solid var(--gold);opacity:.8}
+.c1{top:6px;left:6px;border-right:0;border-bottom:0}.c2{top:6px;right:6px;border-left:0;border-bottom:0}
+.c3{bottom:6px;left:6px;border-right:0;border-top:0}.c4{bottom:6px;right:6px;border-left:0;border-top:0}
+.gold{background:linear-gradient(100deg,#9c7a32,#e8d08e 35%,#b8934a 60%,#f2e1ab 85%,#a78338);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.bism{font-size:1.65rem;line-height:1.8;margin-bottom:10px;font-weight:400}
+.monogram{font-size:4.2rem;font-weight:300;line-height:1;letter-spacing:.06em;margin:10px 0 4px;filter:drop-shadow(0 1px 0 var(--emb))}
+.monogram i{font-size:2.4rem;padding:0 .1em;font-weight:400}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto;color:var(--gold);width:70%}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+.small{font-size:.78rem;letter-spacing:.38em;text-transform:uppercase;color:var(--soft)}
+.names{font-size:2.5rem;font-weight:400;margin:10px 0 2px;text-shadow:0 1px 0 var(--emb)}
+.names-ar{font-size:1.7rem;color:var(--gold);margin-bottom:6px}
+.inv{font-size:1.22rem;line-height:1.65;font-style:italic;margin:0 auto 18px;max-width:380px}
+.inv-ar{font-size:1.28rem;line-height:2.05;margin:0 auto;max-width:380px}
+.det{margin:6px 0}
+.det .big{font-size:1.55rem;margin-top:4px}
+.det .ar{font-size:1.2rem;color:var(--soft);line-height:1.9}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 6px}
+.cd div{background:var(--pearl);border:1px solid var(--line);padding:12px 2px 8px;box-shadow:inset 0 1px 0 var(--emb),0 4px 10px var(--shade)}
+.cd b{display:block;font-size:2rem;font-weight:500;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
+.cd span{display:block;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+.cd em{display:block;font-style:normal;font-size:.78rem;color:var(--soft);font-family:"Amiri","Noto Naskh Arabic",serif}
+#cdnote{font-style:italic;color:var(--soft);min-height:1.4em;margin-top:8px}
+.btn{display:inline-block;margin-top:6px;padding:14px 30px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:500 .85rem "Cormorant Garamond",Georgia,serif;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:.35s}
+.btn:hover{background:linear-gradient(120deg,#b8934a,#e3c987,#b8934a);color:#3d2d0c;border-color:transparent}
+.btn.solid{background:linear-gradient(120deg,#b8934a,#e8d08e 50%,#b8934a);color:#3d2d0c;border-color:transparent}
+form{display:none;margin-top:18px;text-align:left}
+form.show{display:block;animation:fade .8s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+label{display:block;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);margin:14px 0 4px}
+input[type=text],select{width:100%;padding:11px 4px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:1.15rem "Cormorant Garamond",Georgia,serif;outline:0;border-radius:0}
+input:focus,select:focus{border-bottom-color:var(--gold)}
+select option{background:var(--paper);color:var(--ink)}
+.choice{display:flex;gap:10px;margin-top:6px}
+.choice label{flex:1;margin:0;text-align:center;border:1px solid var(--line);padding:11px 4px;cursor:pointer;letter-spacing:.12em;font-size:.82rem;transition:.3s}
+.choice input{display:none}
+.choice input:checked+span{color:var(--gold);font-weight:700}
+.choice label:has(input:checked){border-color:var(--gold);background:var(--pearl)}
+#thanks{display:none;margin-top:18px;font-size:1.25rem;font-style:italic;line-height:1.7}
+.foot{margin-top:30px;font-size:1rem;font-style:italic;color:var(--soft)}
+
+/* Music */
+#mute{position:fixed;z-index:60;right:14px;top:calc(14px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:var(--paper);color:var(--gold);cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 14px var(--shade)}
+#mute.on{display:flex}
+#mute svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#mute .x{display:none}#mute.muted .w{display:none}#mute.muted .x{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body class="locked">
+
+<button id="mute" aria-label="Mute or unmute music">
+  <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+
+<div id="cover">
+  <div class="half l tex"></div><div class="half r tex"></div>
+  <div class="cv-txt"><div class="mono gold">L &amp; N</div><p>You are invited</p></div>
+  <button id="seal" aria-label="Click to open invitation"><span>L&amp;N</span></button>
+  <div class="hint">Click to Open Invitation</div>
+</div>
+
+<main>
+  <section class="card tex">
+    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+    <div class="bism ar gold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="monogram gold">L<i>&amp;</i>N</div>
+    <div class="orn">✦</div>
+
+    <p class="inv">Together with their families, Lavan &amp; Nalin joyfully invite you to celebrate their wedding ceremony.</p>
+    <p class="inv-ar ar">ب خێرهاتنا هەوە یا گەرم دکەین بو ئاهەنگا هەڤژینیا لاڤان و نالین</p>
+
+    <div class="orn">❦</div>
+    <h1 class="names gold">Lavan &amp; Nalin</h1>
+    <div class="names-ar ar">لاڤان و نالین</div>
+
+    <div class="orn">✦</div>
+    <div class="det">
+      <div class="small">Date</div>
+      <div class="big">Friday, May 15, 2026</div>
+      <div class="ar">ئەینی، ١٥ـی ئایارا ٢٠٢٦</div>
+    </div>
+    <div class="det" style="margin-top:18px">
+      <div class="small">Time</div>
+      <div class="big">5:00 PM</div>
+      <div class="ar">دەمژمێر ٥:٠٠ ئێڤاری</div>
+    </div>
+    <div class="det" style="margin-top:18px">
+      <div class="small">Venue</div>
+      <div class="big">Duhok Palace Hall, Duhok</div>
+      <div class="ar">هۆلا دهۆک پاڵاس - دهۆک</div>
+    </div>
+
+    <div class="orn">❦</div>
+    <div class="cd" aria-live="off">
+      <div><b id="d">00</b><span>Days</span><em>ڕۆژ</em></div>
+      <div><b id="h">00</b><span>Hours</span><em>دەمژمێر</em></div>
+      <div><b id="m">00</b><span>Minutes</span><em>خولەک</em></div>
+      <div><b id="s">00</b><span>Seconds</span><em>چرکە</em></div>
+    </div>
+    <p id="cdnote"></p>
+
+    <div style="margin-top:22px">
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Duhok+Palace+Hall+Duhok">View Hall Location</a>
+    </div>
+    <div style="margin-top:14px">
+      <button class="btn solid" id="rsvpBtn" type="button">RSVP</button>
+    </div>
+
+    <form id="rsvp" autocomplete="off">
+      <label for="nm">Your name · ناڤێ تە</label>
+      <input type="text" id="nm" required maxlength="60">
+      <label>Will you attend? · دێ ئامادە بی؟</label>
+      <div class="choice">
+        <label><input type="radio" name="a" value="yes" checked><span>Joyfully accept</span></label>
+        <label><input type="radio" name="a" value="no"><span>Regretfully decline</span></label>
+      </div>
+      <label for="g">Guests · hژمارا میڤانان</label>
+      <select id="g"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      <div style="text-align:center;margin-top:22px"><button class="btn solid" type="submit">Confirm</button></div>
+    </form>
+    <p id="thanks"></p>
+
+    <p class="foot">With love &amp; gratitude, Lavan &amp; Nalin</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+
+  /* ---------- Soft piano (Web Audio) ---------- */
+  var ctx,master,playing=false,muted=false,nextT=0,timer;
+  var prog=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,329.63],[196,246.94,293.66,392]];
+  var bass=[65.41,55,43.65,49];
+  function note(f,t,d,v){
+    var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sine";o.frequency.value=f;o2.type="triangle";o2.frequency.value=f*2;
+    var g2=ctx.createGain();g2.gain.value=.12;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0008,t+d);
+    o.connect(g);o2.connect(g2);g2.connect(g);g.connect(master);
+    o.start(t);o2.start(t);o.stop(t+d+.1);o2.stop(t+d+.1);
+  }
+  var bar=0,step=.62;
+  function schedule(){
+    while(nextT<ctx.currentTime+1.5){
+      var c=bar%4,ch=prog[c],pat=[0,1,2,3,2,1,2,1];
+      note(bass[c]*2,nextT,3.2,.13);
+      for(var i=0;i<8;i++){
+        var n=ch[pat[i]]*(i===3?2:1);
+        note(n,nextT+i*step,2.2,i%4===0?.11:.07);
+      }
+      nextT+=8*step;bar++;
+    }
+    timer=setTimeout(schedule,400);
+  }
+  function startMusic(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      ctx=new AC();master=ctx.createGain();master.gain.value=.5;
+      var dly=ctx.createDelay(1);dly.delayTime.value=.38;
+      var fb=ctx.createGain();fb.gain.value=.38;
+      var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2200;
+      master.connect(ctx.destination);master.connect(dly);dly.connect(lp);lp.connect(fb);fb.connect(dly);lp.connect(ctx.destination);
+      nextT=ctx.currentTime+.2;playing=true;schedule();
+      $("mute").classList.add("on");
+    }catch(e){}
+  }
+  $("mute").addEventListener("click",function(){
+    if(!ctx)return;muted=!muted;
+    master.gain.setTargetAtTime(muted?0:.5,ctx.currentTime,.15);
+    this.classList.toggle("muted",muted);
+  });
+
+  /* ---------- Open ---------- */
+  var opened=false;
+  function open(){
+    if(opened)return;opened=true;
+    startMusic();
+    $("cover").classList.add("open");
+    setTimeout(function(){document.body.classList.add("shown");document.body.classList.remove("locked");window.scrollTo(0,0)},300);
+    setTimeout(function(){$("cover").style.display="none"},2200);
+  }
+  $("seal").addEventListener("click",open);
+
+  /* ---------- Countdown ---------- */
+  var target=new Date("2026-05-15T17:00:00+03:00").getTime();
+  function pad(n){return n<10?"0"+n:""+n}
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<=0){
+      ["d","h","m","s"].forEach(function(k){$(k).textContent="00"});
+      $("cdnote").textContent="With joy and gratitude, we celebrated this day with the ones we love.";
+      return;
+    }
+    var s=Math.floor(diff/1000);
+    $("d").textContent=pad(Math.floor(s/86400));
+    $("h").textContent=pad(Math.floor(s%86400/3600));
+    $("m").textContent=pad(Math.floor(s%3600/60));
+    $("s").textContent=pad(s%60);
+    $("cdnote").textContent="";
+  }
+  tick();setInterval(tick,1000);
+
+  /* ---------- RSVP ---------- */
+  $("rsvpBtn").addEventListener("click",function(){
+    var f=$("rsvp");f.classList.toggle("show");
+    if(f.classList.contains("show"))setTimeout(function(){f.scrollIntoView({behavior:"smooth",block:"center"})},100);
+  });
+  $("rsvp").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=$("nm").value.trim();if(!name)return;
+    var yes=document.querySelector('input[name="a"]:checked').value==="yes";
+    try{localStorage.setItem("rsvp",JSON.stringify({name:name,yes:yes,guests:$("g").value}))}catch(_){}
+    this.classList.remove("show");
+    var t=$("thanks");t.style.display="block";
+    t.textContent=yes?("Thank you, "+name+". We’re delighted you’ll celebrate with us.")
+                     :("Thank you, "+name+". You will be missed, and are in our hearts.");
+    t.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+})();
+</script>
+</body>
+</html>
